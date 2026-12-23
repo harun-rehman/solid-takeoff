@@ -66,7 +66,8 @@ const cylinder = diameter => ({shape:'cylinder', diameter, height:height*1000, c
 const args = [[cylinder(outer)],{voids:inner?[cylinder(inner)]:[],allowancePercent}]
 const r=takeoff(...args)
 return ['Volume with allowance',r.litres.toFixed(2)+' L', [
- ['Outer volume', (r.grossM3*1000).toFixed(3)+' L'],['Bore deduction',(r.voidM3*1000).toFixed(3)+' L'],['Net volume',r.netM3.toFixed(7)+' m³']], 'takeoff',args]
+ ['Outer volume', (r.grossM3*1000).toFixed(3)+' L'],['Bore deduction',(r.voidM3*1000).toFixed(3)+' L'],['Net volume',r.netM3.toFixed(7)+' m³'],
+ ['Net volume per piece (before allowance)', (r.netM3*1000/count).toFixed(2)+' L']], 'takeoff',args]
 
 }
 const el=s=>document.querySelector(s)
